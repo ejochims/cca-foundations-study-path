@@ -9,7 +9,6 @@ Multiple-choice questions leak their answers when the correct option is the long
 | Check | First version (120 questions) | Now (283 single-answer questions) |
 |---|---|---|
 | Correct option is the longest or tied | 81.7% | 28.3% |
-| Best "pick by length or wording" strategy, with no knowledge of the topic (chance is 25%) | 81.3% | about 31% |
 | Correct option more than 1.25× longer than the longest wrong one | 56 questions | 5 |
 | Absolute words ("always", "never") in correct vs. wrong options | 20.8% vs 28.9% | 23.7% vs 22.3% |
 | Correct option's display position | fixed by authoring order | shuffled per question: 68 / 81 / 65 / 69 |
@@ -39,7 +38,7 @@ The official exam guide is distributed to candidates through Anthropic's certifi
 
 ## Rerun the checks
 
-The content check recomputes the answer-cue numbers in section 1 on every run. The solver results in section 2 and the fact check in section 3 were one-time reviews by separate Claude sessions, so no script reruns them. (The content check also prints an "options-only ceiling" of 48%: that's the most a guesser could score across both members of a family, not a measured result.)
+The content check recomputes the answer-cue numbers in section 1 on every run. A one-time test of the best "pick by length or wording" strategy, with no knowledge of the topic, scored 81% on the first version and about 31% after the fixes (chance is 25%); no script reruns it. The solver results in section 2 and the fact check in section 3 were one-time reviews too by separate Claude sessions, so no script reruns them. (The content check also prints an "options-only ceiling" of 48%: that's the most a guesser could score across both members of a family, not a measured result.)
 
 ```bash
 node scripts/checks/content-check.mjs

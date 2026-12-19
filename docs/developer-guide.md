@@ -1,6 +1,6 @@
 # Developer guide
 
-The app is plain HTML, CSS and JavaScript with no build step and no dependencies. Every file in `app/` is served as is.
+The app is plain HTML, CSS and JavaScript with no build step and no runtime dependencies. Fonts load from Google Fonts, and Playwright is used only for the browser test. Every file in `app/` is served as is.
 
 ## Where it runs
 
@@ -36,19 +36,19 @@ The GitHub Actions workflow runs the content check on every push and pull reques
 | File | Contents |
 |---|---|
 | `index.html` | Document, design tokens and all CSS, plus a static cover shown until `app.js` renders. |
-| `content/l01.js`–`l04.js` | The four labs: end-to-end builds that match the exam's scenarios. |
-| `favicon.svg` | The site icon. |
-| `config.js` | Settings for running outside a Claude artifact (see above). |
-| `audio.js`, `content/episodes.js` | The Listen page and player, and the 23 episode transcripts with quiz pauses. |
 | `app.js` | Engine: state and sync, readiness math, router, and views (path, lessons, practice, drills, mock exam, flashcards, blueprint). |
-| `content/curriculum.js` | Blueprint domains and weights, 30 task statements, 6 scenarios, the module map, and the 9 distractor traps. |
-| `content/mNN.js` | One lesson per module: `steps` (`read`, `widget`, `quiz`, `recap`) plus `cards` for flashcards. |
-| `content/bank.js` | Extra scenario questions used by drills and the mock exam. |
-| `content/examday.js` | The exam-day playbook (`#exam-day`): the numbers, pacing, reading and eliminating, multiple-response technique, and logistics to confirm. Load it before `app.js`. |
-| `content/principles.js` | The Principles page (`#principles`): the design beliefs behind the right answers, grouped by theme. Each has a rule, why it holds, the wrong answer it beats, its trap pattern, task statement and bullet IDs. Load it before `app.js`. |
-| `content/holdout.js` | The 66-item Readiness Check (`holdout: true`), 11 per scenario: 10 single-answer option-family questions and 1 multiple-response question. Never shown in lessons, drills or mocks; taken once. Load it after `bank.js`. |
-| `content/f01.js`–`f04.js` | Foundations lessons that come before Module 0 (ids `f01`–`f04`). F4 covers what a model is and the out-of-scope terms an answer option can lean on (fine-tuning, RAG, temperature, caching and so on). |
 | `widgets.js`, `widgets2.js` | Interactive widgets (`WIDGETS`) and inline embeds (`EMBEDS`). `sorter` is the generic, config-driven one. |
+| `audio.js`, `content/episodes.js` | The Listen page and player, and the 23 episode transcripts with quiz pauses. |
+| `config.js` | Settings for running outside a Claude artifact (see above). |
+| `favicon.svg` | The site icon. |
+| `content/curriculum.js` | Blueprint domains and weights, 30 task statements, 6 scenarios, the module map, and the 9 distractor traps. |
+| `content/f01.js`–`f04.js` | Foundations lessons that come before Module 0 (ids `f01`–`f04`). F4 covers what a model is and the out-of-scope terms an answer option can lean on (fine-tuning, RAG, temperature, caching and so on). |
+| `content/mNN.js` | One lesson per module: `steps` (`read`, `widget`, `quiz`, `recap`) plus `cards` for flashcards. |
+| `content/l01.js`–`l04.js` | The four labs: end-to-end builds that match the exam's scenarios. |
+| `content/principles.js` | The Principles page (`#principles`): the design beliefs behind the right answers, grouped by theme. Each has a rule, why it holds, the wrong answer it beats, its trap pattern, task statement and bullet IDs. Load it before `app.js`. |
+| `content/examday.js` | The exam-day playbook (`#exam-day`): the numbers, pacing, reading and eliminating, multiple-response technique, and logistics to confirm. Load it before `app.js`. |
+| `content/bank.js` | Extra scenario questions used by drills and the mock exam. |
+| `content/holdout.js` | The 66-item Readiness Check (`holdout: true`), 11 per scenario: 10 single-answer option-family questions and 1 multiple-response question. Never shown in lessons, drills or mocks; taken once. Load it after `bank.js`. |
 
 **Question format.** Each question has an `id` and a task statement `ts`, and optionally a `scenario`. It has four `options`, each with text `t`, an explanation `why`, and optionally `ok: true` (exactly one per question) or a `trap` id. Options are shuffled for display using a seed from the question id. Set `holdout: true` to sequester an item from lessons, drills, mocks and readiness; it's reserved for the one-time Readiness Check. An optional `family` id links a holdout question to a practice twin in `bank.js` that has the same four options but a different correct one. `content-check.mjs` enforces the family rules, and a mock never draws two members of the same family.
 

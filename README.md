@@ -10,6 +10,7 @@ I built it with Claude, studied with it, and passed the exam on December 18, 202
 No sign-up and nothing to install. It runs in your browser, and your progress stays there.
 
 <img src="docs/images/hero.png" alt="The CCA Foundations Study Path home page" width="880">
+<br><sub>The home page, shown with sample progress and a sample exam date.</sub>
 
 </div>
 
@@ -19,7 +20,7 @@ No sign-up and nothing to install. It runs in your browser, and your progress st
 |:---:|:---:|:---:|:---:|
 | chapters | questions | interactive exercises | flashcards |
 
-Four foundation lessons, 15 modules and 4 hands-on labs, about 10 hours of reading. The questions are 253 for practice plus a sealed 66-question Readiness Check, with 36 multiple-response items across the course. Timed mock exams follow the real exam's format and domain mix.
+Four foundation lessons, 15 modules and 4 hands-on labs, about 10 hours of study by the app's estimate. The questions are 253 for practice plus a sealed 66-question Readiness Check, with 36 multiple-response items across the course. Timed mock exams follow the real exam's format and domain mix.
 
 Every one of the exam's 30 task statements has at least six questions, and each domain gets close to its share of the exam.
 
@@ -38,8 +39,6 @@ Every one of the exam's 30 task statements has at least six questions, and each 
 
 ## A tour of the app
 
-Screenshots show the app with sample progress.
-
 ### 1. Today
 
 The home page, pictured at the top of this page, tells you what to do next. Each day's session has three parts: flashcards that are due, ten mixed questions chosen from your misses, lucky guesses and topics you haven't seen in a while, and then the next lesson steps. The ring shows your first-attempt accuracy, weighted by domain.
@@ -47,6 +46,8 @@ The home page, pictured at the top of this page, tells you what to do next. Each
 ### 2. The study path
 
 The course starts from zero. Four foundation lessons explain what a Claude API call actually is, how tool use works, how the products fit together, and why common fixes such as a bigger model don't solve design problems. Fifteen modules then build up to exam judgment, from the agentic loop to CI/CD and escalation. Four labs end the course with end-to-end builds that match the exam's scenarios.
+
+<img src="docs/images/path.png" alt="The end of the study path: modules marked done, the capstone in progress and the four labs still to start" width="820">
 
 ### 3. Inside a lesson
 
@@ -90,7 +91,7 @@ A mock is built like the real exam: 60 questions in 120 minutes, 4 of the 6 scen
 
 <img src="docs/images/listen.png" alt="The Listen page with one episode per chapter" width="820">
 
-Every chapter has an audio episode: a conversation between two hosts that teaches the chapter and ends with a spoken quiz, with a pause to answer out loud. Your device's built-in voices read them, and a transcript follows along. Each episode is about 10 to 16 minutes, 23 in all.
+Every chapter has an audio episode: a conversation between two hosts that teaches the chapter and ends with a spoken quiz, with a pause to answer out loud. Your device's built-in voices read them, and a transcript follows along. Episodes run 9 to 16 minutes, 23 in all.
 
 ## Where your progress is saved
 
@@ -112,7 +113,7 @@ I passed on December 18, 2026. I'm sharing it so anyone studying for the same ex
 
 ## How the questions were checked
 
-- **Answer cues removed.** In the first version the right answer was the longest option 82% of the time. Now it's 28%, and no length or wording strategy beats guessing by more than a few points.
+- **Answer cues removed.** In the first version the right answer was the longest option 82% of the time. Now it's 28%, close to the 25% you'd expect by chance.
 - **Checked by fresh solvers.** Claude sessions that hadn't written the questions answered every one. They agreed with the answer key, and any question with a second defensible answer was reworded.
 - **Facts checked against the docs.** 991 technical claims were checked against Anthropic's documentation, and every wrong or outdated one was fixed.
 - **First attempts only.** Retrying a question doesn't raise your readiness score.
