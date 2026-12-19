@@ -1,0 +1,13 @@
+{
+  "name": "cca-foundations-study-path",
+  "private": true,
+  "description": "An unofficial study app for the Claude Certified Architect – Foundations exam.",
+  "scripts": {
+    "start": "npx --yes serve app",
+    "check": "node scripts/checks/content-check.mjs",
+    "test:browser": "node scripts/checks/browser-suite.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}

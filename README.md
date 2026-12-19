@@ -1,1 +1,150 @@
-# cca-foundations-study-path
+<div align="center">
+
+<img src="docs/images/hero.png" alt="The CCA Foundations Study Path home page" width="880">
+
+# CCA Foundations Study Path
+
+**A free, unofficial study app for the Claude Certified Architect – Foundations exam.**<br>
+I built it with Claude, studied with it, and passed the exam on December 18, 2026.
+
+### [Open the app →](https://ejochims.github.io/cca-foundations-study-path/)
+
+No sign-up and nothing to install. It runs in your browser, and your progress stays there.
+
+</div>
+
+---
+
+| 23 chapters | 319 questions | 2 kinds of test | 139 flashcards |
+|:---:|:---:|:---:|:---:|
+| 4 foundations, 15 modules and 4 hands-on labs, about 10 hours in all | 253 practice questions plus a sealed 66-question Readiness Check, 36 of them multiple-response | Timed 60-question mock exams in the real domain mix, and a one-time Readiness Check | Spaced review, with due cards in every daily session |
+
+Every one of the exam's 30 task statements has at least six questions, and each domain gets close to its share of the exam.
+
+> [!NOTE]
+> This is an independent study guide. It isn't affiliated with, endorsed by or sponsored by Anthropic. It was written from Anthropic's published exam guide and public documentation. Every practice question is original: none comes from the real exam, and none was changed after I sat it.
+
+## Contents
+
+- [A tour of the app](#a-tour-of-the-app)
+- [Where your progress is saved](#where-your-progress-is-saved)
+- [How I built it](#how-i-built-it)
+- [How the questions were checked](#how-the-questions-were-checked)
+- [Run your own copy](#run-your-own-copy)
+- [What's in this repo](#whats-in-this-repo)
+- [License](#license)
+
+## A tour of the app
+
+### 1. Today
+
+<img src="docs/images/today.png" alt="The Today page with the day's session and readiness ring" width="820">
+
+The home page tells you what to do next. Each day's session has three parts: flashcards that are due, ten mixed questions chosen from your misses, lucky guesses and topics you haven't seen in a while, and then the next lesson steps. The ring shows your first-attempt accuracy, weighted by domain.
+
+### 2. The study path
+
+<img src="docs/images/path.png" alt="The study path listing foundations, modules and labs with progress" width="820">
+
+The course starts from zero. Four foundation lessons explain what a Claude API call actually is, how tool use works, how the products fit together, and why common fixes such as a bigger model don't solve design problems. Fifteen modules then build up to exam judgment, from the agentic loop to CI/CD and escalation. Four labs end the course with end-to-end builds that match the exam's scenarios.
+
+### 3. Inside a lesson
+
+<img src="docs/images/lesson.png" alt="A lesson step with an interactive exercise" width="820">
+
+Every lesson moves through the same steps: read a short explanation, try an interactive exercise (38 in all, such as sorting rules into "prompt" or "code"), answer a quiz with an explanation for every option, then review a recap. Callouts mark where the exam's wording differs from how Claude Code works today, and an exam-mode switch hides those notes when you want the exam's view only.
+
+### 4. Practice
+
+<img src="docs/images/practice.png" alt="The Practice page with drills, progress over time and the trap profile" width="820">
+
+Drill any of the six exam scenarios, retry only the questions you missed, or confirm your lucky guesses: right answers you marked "Not sure?" come back until you get them right without doubt. The Practice page tracks your accuracy over time and builds a **trap profile**: which of the nine recurring wrong-answer patterns you fall for most, such as "prompt where code is needed" or "bigger model or bigger window". After a miss, you can write a one-line note on why you missed it, and the **cram sheet** collects every miss with the right answer, its explanation and your note.
+
+### 5. Mock exams
+
+<img src="docs/images/mock.png" alt="A mock exam question under the timer" width="820">
+
+A mock is built like the real exam: 60 questions in 120 minutes, 4 of the 6 scenarios drawn at random, each domain at its blueprint weight, and no feedback until you submit. Results come as a domain-weighted percentage with a confidence range, broken down by domain and question type.
+
+### 6. The Readiness Check
+
+<img src="docs/images/readiness.png" alt="The Readiness Check start page" width="820">
+
+66 questions you never see anywhere else in the app, taken once. Each one has a practice twin with the same four options and a different correct answer, so memorized answers don't carry over. A cold first attempt at 80% or more, with no domain under 70%, is the app's signal that you're ready to book.
+
+### 7. Flashcards, principles and the plan
+
+<p>
+<img src="docs/images/cards.png" alt="A flashcard" width="400">
+<img src="docs/images/principles.png" alt="The Principles page" width="400">
+</p>
+
+- **Flashcards** come back on a spaced schedule, so the ones you miss show up sooner.
+- **Principles** gathers the 74 design beliefs behind the right answers, such as "prompts guide, code guarantees". Each one has the rule, why it holds, the wrong answer it beats and the trap it avoids.
+- **Plan** spreads the remaining lessons across the days before your exam date and tells you whether you're on pace.
+- **Blueprint** shows your accuracy on each of the 30 task statements, so gaps are easy to see.
+- **Exam vs. today** lists where the exam's terms differ from current products, with a link to the official docs for each.
+- **Exam day** is a playbook: pacing, how to eliminate options, multiple-response technique and what to confirm about check-in.
+
+### 8. Listen
+
+<img src="docs/images/listen.png" alt="The Listen page with one episode per chapter" width="820">
+
+Every chapter has an audio episode: a conversation between two hosts that teaches the chapter and ends with a spoken quiz, with a pause to answer out loud. Your device's built-in voices read them, and a transcript follows along.
+
+## Where your progress is saved
+
+Your answers, notes, flashcard schedule and plan are saved in your browser's local storage. Nothing is sent to a server, and there's no account.
+
+- Progress belongs to one browser on one device. To move it, use **More → Download a backup**, then restore that file in the other browser.
+- Clearing your browser's site data erases it, so download a backup first.
+- **Start over** lets you reset all progress or one part of it, such as only mocks or only flashcards.
+
+## How I built it
+
+I wanted to pass the Claude Certified Architect – Foundations exam, and I'm not a developer by training. So I used Claude to build the course I needed, starting from what a model call actually is.
+
+I gave Claude the exam guide and Anthropic's documentation and asked for a course that taught from first principles. It wrote the lessons and questions, and I studied them. Where I got questions wrong, we went back and made the lesson clearer. Over about six weeks that grew into this app: the lessons, the labs, the practice engine, the mock exams and the audio episodes.
+
+The part that mattered most was checking whether a good score meant anything. Early on, my practice score looked great, and it turned out the questions could be answered without reading them. So I had Claude test the course the way a skeptic would, fix what it found, and test again. [How the questions were checked](#how-the-questions-were-checked) has the details.
+
+I passed on December 18, 2026. I'm sharing it so anyone studying for the same exam can use it.
+
+## How the questions were checked
+
+- **Answer cues removed.** In the first version the right answer was the longest option 82% of the time. Now it's 28%, and no length or wording strategy beats guessing by more than a few points.
+- **Checked by fresh solvers.** Claude sessions that hadn't written the questions answered every one. They agreed with the answer key, and any question with a second defensible answer was reworded.
+- **Facts checked against the docs.** 991 technical claims were checked against Anthropic's documentation, and every wrong or outdated one was fixed.
+- **First attempts only.** Retrying a question doesn't raise your readiness score.
+
+The full write-up, with before-and-after numbers, is in [docs/quality-checks.md](docs/quality-checks.md).
+
+## Run your own copy
+
+The app is plain HTML, CSS and JavaScript, with no build step and no dependencies.
+
+```bash
+git clone https://github.com/ejochims/cca-foundations-study-path.git
+cd cca-foundations-study-path
+npx serve app        # or: python3 -m http.server --directory app
+```
+
+To host your own copy, fork this repo and go to **Settings → Pages → Source: GitHub Actions**. The included workflow checks the course content and publishes `app/` on every push to `main`.
+
+The [developer guide](docs/developer-guide.md) explains the files, the question format, how mocks are assembled and how to add a module.
+
+## What's in this repo
+
+```
+app/                   the site: index.html, the engine (app.js), widgets and audio player
+app/content/           lessons, question bank, Readiness Check, principles, episodes
+docs/                  developer guide, quality checks, screenshots
+scripts/checks/        content checks and an end-to-end browser test
+.github/workflows/     checks content, then publishes app/ to GitHub Pages
+```
+
+## License
+
+The code is under the [MIT License](LICENSE). The course content (lessons, questions, explanations, flashcards and episode scripts) is under [Creative Commons Attribution 4.0](LICENSE-CONTENT.md): you can share and adapt it, including for commercial use, as long as you credit this project.
+
+"Claude" and "Claude Certified Architect" are Anthropic's names, used here only to say what the course prepares you for.
