@@ -21,7 +21,7 @@ Opening `app/index.html` straight from disk also works.
 
 ```bash
 node scripts/checks/content-check.mjs   # structure, coverage and answer-cue checks; fails on a broken invariant
-npm i -D playwright && npx playwright install chromium
+npm install && npx playwright install chromium
 node scripts/checks/browser-suite.mjs   # visits every lesson step, drill, mock and page at desktop and phone sizes
 ```
 
@@ -36,6 +36,8 @@ The GitHub Actions workflow runs the content check on every push and pull reques
 | File | Contents |
 |---|---|
 | `index.html` | Document, design tokens and all CSS, plus a static cover shown until `app.js` renders. |
+| `content/l01.js`–`l04.js` | The four labs: end-to-end builds that match the exam's scenarios. |
+| `favicon.svg` | The site icon. |
 | `config.js` | Settings for running outside a Claude artifact (see above). |
 | `audio.js`, `content/episodes.js` | The Listen page and player, and the 23 episode transcripts with quiz pauses. |
 | `app.js` | Engine: state and sync, readiness math, router, and views (path, lessons, practice, drills, mock exam, flashcards, blueprint). |

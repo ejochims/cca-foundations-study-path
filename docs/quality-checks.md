@@ -6,7 +6,7 @@ A practice score is only useful if it predicts the real exam. The first version 
 
 Multiple-choice questions leak their answers when the correct option is the longest, the most hedged, or always in the same place. `scripts/checks/content-check.mjs` measures these cues on every run.
 
-| Check | First version (120 questions) | Now (319 questions) |
+| Check | First version (120 questions) | Now (283 single-answer questions) |
 |---|---|---|
 | Correct option is the longest or tied | 81.7% | 28.3% |
 | Best "pick by length or wording" strategy, with no knowledge of the topic (chance is 25%) | 81.3% | about 31% |
@@ -18,12 +18,12 @@ Multiple-choice questions leak their answers when the correct option is the long
 
 Fresh Claude sessions that hadn't written the questions answered them:
 
-- **With the full question:** they agreed with the answer key on every item (204 of 204 in one pass, and all 120 Readiness Check questions and their practice twins in a later one). Where a solver found a second defensible option, the question was reworded so the deciding detail is in it.
+- **With the full question:** they agreed with the answer key on every item (204 of 204 in one pass, and the 60 Readiness Check questions in option families plus their 60 practice twins in a later one). Where a solver found a second defensible option, the question was reworded so the deciding detail is in it.
 - **With the question hidden, options only:** at first a model that already knows agent best practices picked the right answer 93% of the time on the Readiness Check, because the right option was simply the recommended pattern. So every Readiness Check question became half of an **option family**: two questions with the same four options and different correct answers, each decided by one constraint in the question. The same options-only model then scored 28%, close to the 25% you'd get by guessing, and memorizing a practice answer points you to the wrong answer on its twin.
 
 ## 3. Facts against the docs
 
-Every technical claim in the course (991 of them in the first pass: API behavior, Claude Code settings, Agent SDK options, MCP, batch limits, numbers) was checked against Anthropic's public documentation. 750 were correct as written. 48 were wrong and 18 were out of date, and all were fixed. Places where the exam's wording differs from today's products are labeled, and the **Exam vs. today** page lists each one with a link to the current docs.
+Every technical claim in the course (991 of them in the first pass: API behavior, Claude Code settings, Agent SDK options, MCP, batch limits, numbers) was checked against Anthropic's public documentation. 750 were correct as written. 48 were wrong and 18 were out of date, and all were fixed. 132 matched the exam's framing but not today's products: 43 were reworded and 89 now carry a "Real world today" note. 7 made-up example figures gained a label. Of the 36 claims the public docs couldn't confirm, 10 were reworded and 26 were kept as exam guidance with no source that contradicts them. Places where the exam's wording differs from today's products are labeled, and the **Exam vs. today** page lists each one with a link to the current docs.
 
 ## 4. An honest readiness signal
 
@@ -38,6 +38,8 @@ Every technical claim in the course (991 of them in the first pass: API behavior
 The official exam guide is distributed to candidates through Anthropic's certification site and isn't reproduced here. The app names the five domains, their weights and the 30 task statements in its own short wording, and teaches the skills behind them. Its practice questions are original. None come from the real exam, and none were changed after I sat it.
 
 ## Rerun the checks
+
+The content check recomputes the answer-cue numbers in section 1 on every run. The solver results in section 2 and the fact check in section 3 were one-time reviews by separate Claude sessions, so no script reruns them. (The content check also prints an "options-only ceiling" of 48%: that's the most a guesser could score across both members of a family, not a measured result.)
 
 ```bash
 node scripts/checks/content-check.mjs

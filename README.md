@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="docs/images/hero.png" alt="The CCA Foundations Study Path home page" width="880">
-
 # CCA Foundations Study Path
 
 **A free, unofficial study app for the Claude Certified Architect – Foundations exam.**<br>
@@ -11,18 +9,22 @@ I built it with Claude, studied with it, and passed the exam on December 18, 202
 
 No sign-up and nothing to install. It runs in your browser, and your progress stays there.
 
+<img src="docs/images/hero.png" alt="The CCA Foundations Study Path home page" width="880">
+
 </div>
 
 ---
 
-| 23 chapters | 319 questions | 2 kinds of test | 139 flashcards |
+| 23 | 319 | 38 | 139 |
 |:---:|:---:|:---:|:---:|
-| 4 foundations, 15 modules and 4 hands-on labs, about 10 hours in all | 253 practice questions plus a sealed 66-question Readiness Check, 36 of them multiple-response | Timed 60-question mock exams in the real domain mix, and a one-time Readiness Check | Spaced review, with due cards in every daily session |
+| chapters | questions | interactive exercises | flashcards |
+
+Four foundation lessons, 15 modules and 4 hands-on labs, about 10 hours of reading. The questions are 253 for practice plus a sealed 66-question Readiness Check, with 36 multiple-response items across the course. Timed mock exams follow the real exam's format and domain mix.
 
 Every one of the exam's 30 task statements has at least six questions, and each domain gets close to its share of the exam.
 
 > [!NOTE]
-> This is an independent study guide. It isn't affiliated with, endorsed by or sponsored by Anthropic. It was written from Anthropic's published exam guide and public documentation. Every practice question is original: none comes from the real exam, and none was changed after I sat it.
+> This is an independent study guide. It isn't affiliated with, endorsed by or sponsored by Anthropic. It was written from Anthropic's published exam guide and public documentation. Every practice question is original. None comes from the real exam, and I didn't add or change any question based on what I saw when I took it.
 
 ## Contents
 
@@ -52,7 +54,7 @@ The course starts from zero. Four foundation lessons explain what a Claude API c
 
 <img src="docs/images/lesson.png" alt="A lesson step with an interactive exercise" width="820">
 
-Every lesson moves through the same steps: read a short explanation, try an interactive exercise (38 in all, such as sorting rules into "prompt" or "code"), answer a quiz with an explanation for every option, then review a recap. Callouts mark where the exam's wording differs from how Claude Code works today, and an exam-mode switch hides those notes when you want the exam's view only.
+Most lessons move through the same steps: read a short explanation, try an interactive exercise (such as sorting rules into "prompt" or "code"), answer a quiz with an explanation for every option, then review a recap. Callouts mark where the exam's wording differs from how Claude Code works today, and an exam-mode switch hides those notes when you want the exam's view only.
 
 ### 4. Practice
 
@@ -70,13 +72,13 @@ A mock is built like the real exam: 60 questions in 120 minutes, 4 of the 6 scen
 
 <img src="docs/images/readiness.png" alt="The Readiness Check start page" width="820">
 
-66 questions you never see anywhere else in the app, taken once. Each one has a practice twin with the same four options and a different correct answer, so memorized answers don't carry over. A cold first attempt at 80% or more, with no domain under 70%, is the app's signal that you're ready to book.
+66 questions you never see anywhere else in the app, taken once. 60 of them have a practice twin with the same four options and a different correct answer, so memorized answers don't carry over. The other 6 are multiple-response. A cold first attempt at 80% or more, with no domain under 70%, is the app's signal that you're ready to book.
 
-### 7. Flashcards, principles and the plan
+### 7. Flashcards, principles and reference pages
 
 <p>
-<img src="docs/images/cards.png" alt="A flashcard" width="400">
-<img src="docs/images/principles.png" alt="The Principles page" width="400">
+<img src="docs/images/cards.png" alt="A flashcard" width="49%">
+<img src="docs/images/principles.png" alt="The Principles page" width="49%">
 </p>
 
 - **Flashcards** come back on a spaced schedule, so the ones you miss show up sooner.
@@ -94,9 +96,9 @@ Every chapter has an audio episode: a conversation between two hosts that teache
 
 ## Where your progress is saved
 
-Your answers, notes, flashcard schedule and plan are saved in your browser's local storage. Nothing is sent to a server, and there's no account.
+Your answers, notes, flashcard schedule and plan are saved in your browser's local storage. Your progress isn't sent anywhere, and there's no account.
 
-- Progress belongs to one browser on one device. To move it, use **More → Download a backup**, then restore that file in the other browser.
+- Progress belongs to one browser on one device. To move it, use **Download progress** on the Plan page, then **Import progress** in the other browser.
 - Clearing your browser's site data erases it, so download a backup first.
 - **Start over** lets you reset all progress or one part of it, such as only mocks or only flashcards.
 
@@ -104,7 +106,7 @@ Your answers, notes, flashcard schedule and plan are saved in your browser's loc
 
 I wanted to pass the Claude Certified Architect – Foundations exam, and I'm not a developer by training. So I used Claude to build the course I needed, starting from what a model call actually is.
 
-I gave Claude the exam guide and Anthropic's documentation and asked for a course that taught from first principles. It wrote the lessons and questions, and I studied them. Where I got questions wrong, we went back and made the lesson clearer. Over about six weeks that grew into this app: the lessons, the labs, the practice engine, the mock exams and the audio episodes.
+I gave Claude the exam guide and Anthropic's documentation and set two rules: teach from first principles, explaining how things work before the exam's patterns, and make it complete enough that I wouldn't need another course. Claude wrote the lessons and questions, and I studied them. Where I got questions wrong, we went back and made the lesson clearer. Over about seven weeks that grew into this app: the lessons, the labs, the practice engine, the mock exams and the audio episodes.
 
 The part that mattered most was checking whether a good score meant anything. Early on, my practice score looked great, and it turned out the questions could be answered without reading them. So I had Claude test the course the way a skeptic would, fix what it found, and test again. [How the questions were checked](#how-the-questions-were-checked) has the details.
 
@@ -121,7 +123,7 @@ The full write-up, with before-and-after numbers, is in [docs/quality-checks.md]
 
 ## Run your own copy
 
-The app is plain HTML, CSS and JavaScript, with no build step and no dependencies.
+The app is plain HTML, CSS and JavaScript, with no build step and no runtime dependencies.
 
 ```bash
 git clone https://github.com/ejochims/cca-foundations-study-path.git

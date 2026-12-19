@@ -20,6 +20,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-This license covers the code: app/*.js except app/content/, app/index.html,
-app/config.js, scripts/ and .github/. The course content in app/content/ is
-licensed separately; see LICENSE-CONTENT.md.
+This license covers app/*.js, app/index.html, app/favicon.svg, scripts/ and
+.github/. The course content in app/content/ is licensed separately; see
+LICENSE-CONTENT.md.
