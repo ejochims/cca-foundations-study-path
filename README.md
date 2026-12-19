@@ -38,46 +38,44 @@ Every one of the exam's 30 task statements has at least six questions, and each 
 
 ## A tour of the app
 
+Screenshots show the app with sample progress.
+
 ### 1. Today
 
-<img src="docs/images/today.png" alt="The Today page with the day's session and readiness ring" width="820">
-
-The home page tells you what to do next. Each day's session has three parts: flashcards that are due, ten mixed questions chosen from your misses, lucky guesses and topics you haven't seen in a while, and then the next lesson steps. The ring shows your first-attempt accuracy, weighted by domain.
+The home page, pictured at the top of this page, tells you what to do next. Each day's session has three parts: flashcards that are due, ten mixed questions chosen from your misses, lucky guesses and topics you haven't seen in a while, and then the next lesson steps. The ring shows your first-attempt accuracy, weighted by domain.
 
 ### 2. The study path
-
-<img src="docs/images/path.png" alt="The study path listing foundations, modules and labs with progress" width="820">
 
 The course starts from zero. Four foundation lessons explain what a Claude API call actually is, how tool use works, how the products fit together, and why common fixes such as a bigger model don't solve design problems. Fifteen modules then build up to exam judgment, from the agentic loop to CI/CD and escalation. Four labs end the course with end-to-end builds that match the exam's scenarios.
 
 ### 3. Inside a lesson
 
-<img src="docs/images/lesson.png" alt="A lesson step with an interactive exercise" width="820">
+<img src="docs/images/lesson.png" alt="A lesson exercise sorting requirements into prompt or code, with feedback on each answer" width="820">
 
 Most lessons move through the same steps: read a short explanation, try an interactive exercise (such as sorting rules into "prompt" or "code"), answer a quiz with an explanation for every option, then review a recap. Callouts mark where the exam's wording differs from how Claude Code works today, and an exam-mode switch hides those notes when you want the exam's view only.
 
 ### 4. Practice
 
-<img src="docs/images/practice.png" alt="The Practice page with drills, progress over time and the trap profile" width="820">
+<img src="docs/images/practice.png" alt="The Practice page with the mock exam, misses to retry and lucky guesses to confirm" width="820">
 
 Drill any of the six exam scenarios, retry only the questions you missed, or confirm your lucky guesses: right answers you marked "Not sure?" come back until you get them right without doubt. The Practice page tracks your accuracy over time and builds a **trap profile**: which of the nine recurring wrong-answer patterns you fall for most, such as "prompt where code is needed" or "bigger model or bigger window". After a miss, you can write a one-line note on why you missed it, and the **cram sheet** collects every miss with the right answer, its explanation and your note.
 
+<img src="docs/images/progress.png" alt="Weekly first-attempt accuracy by domain, and the trap profile" width="820">
+
 ### 5. Mock exams
 
-<img src="docs/images/mock.png" alt="A mock exam question under the timer" width="820">
+<img src="docs/images/mock.png" alt="A multiple-response mock exam question with the timer and question palette" width="820">
 
 A mock is built like the real exam: 60 questions in 120 minutes, 4 of the 6 scenarios drawn at random, each domain at its blueprint weight, and no feedback until you submit. Results come as a domain-weighted percentage with a confidence range, broken down by domain and question type.
 
 ### 6. The Readiness Check
-
-<img src="docs/images/readiness.png" alt="The Readiness Check start page" width="820">
 
 66 questions you never see anywhere else in the app, taken once. 60 of them have a practice twin with the same four options and a different correct answer, so memorized answers don't carry over. The other 6 are multiple-response. A cold first attempt at 80% or more, with no domain under 70%, is the app's signal that you're ready to book.
 
 ### 7. Flashcards, principles and reference pages
 
 <p>
-<img src="docs/images/cards.png" alt="A flashcard" width="49%">
+<img src="docs/images/cards.png" alt="A flashcard with its answer showing" width="49%">
 <img src="docs/images/principles.png" alt="The Principles page" width="49%">
 </p>
 
@@ -92,7 +90,7 @@ A mock is built like the real exam: 60 questions in 120 minutes, 4 of the 6 scen
 
 <img src="docs/images/listen.png" alt="The Listen page with one episode per chapter" width="820">
 
-Every chapter has an audio episode: a conversation between two hosts that teaches the chapter and ends with a spoken quiz, with a pause to answer out loud. Your device's built-in voices read them, and a transcript follows along.
+Every chapter has an audio episode: a conversation between two hosts that teaches the chapter and ends with a spoken quiz, with a pause to answer out loud. Your device's built-in voices read them, and a transcript follows along. Each episode is about 10 to 16 minutes, 23 in all.
 
 ## Where your progress is saved
 

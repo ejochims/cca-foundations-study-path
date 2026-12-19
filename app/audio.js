@@ -457,7 +457,7 @@ ${P.mode === "device" && voiceList.length ? `<label>Riley <select name="devR">${
 <ul class="ep-howl">
 <li><strong>On a chapter:</strong> press <em>Listen</em> under the title. The player stays at the bottom while you move between steps, and the list button shows the transcript, voices and speed.</li>
 ${hasRec() ? `<li><strong>In the car or with the screen off:</strong> choose <em>Recording</em> as the voice source. It's a real audio file, so it keeps playing when the screen locks and answers your car's play, pause and skip controls.${downloads ? " You can also save any episode to your device below." : ""}</li>` : ""}
-<li><strong>Voices:</strong> ${ttsState === "ready" ? "Claude's own voices read the episodes on this device." : "your device's built-in voices read the episodes here; Claude's own voices are used where this page can speak, such as Chrome on a computer."}${hasRec() ? " The recording uses a basic synthetic voice." : ""}</li>
+<li><strong>Voices:</strong> ${ttsState === "ready" ? "Claude's own voices read the episodes on this device." : ttsState === "none" ? "your device's built-in voices read the episodes." : "your device's built-in voices read the episodes here; Claude's own voices are used where this page can speak, such as Chrome on a computer."}${hasRec() ? " The recording uses a basic synthetic voice." : ""}</li>
 </ul></div>
 ${groups.map(([k, name]) => { const ids = order.filter(id => id[0] === k); return ids.length ? `<section class="read ep-group"><h2>${name}</h2><div class="ep-list">${ids.map(id => { const m = mod(id), e = EP[id]; return `<div class="ep-row" data-ep-row="${id}">
   <span class="mod-n">${esc(m.n)}</span>
