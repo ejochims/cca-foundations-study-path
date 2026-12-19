@@ -703,7 +703,7 @@ ${opts.map(o => `<section class="panel reset-opt${o.danger ? " danger" : ""}">
     }));
   }
   function viewMore() {
-    const links = [["#listen", "Listen", "Audio episodes, one per chapter, each ending in a spoken quiz"], ["#plan", "Study plan", "Your exam date and week-by-week pace"], ["#blueprint", "Blueprint", "All 30 task statements and your score on each"], ["#principles", "Principles", "The design rules behind the right answers"], ["#glossary", "Glossary", "Every term, linked to its lesson"], ["#today", "Exam vs. today", "Where the exam's answers differ from current products, and exam mode"], ["#exam-day", "Exam-day playbook", "What changed, pacing, technique and logistics"], ["#cram", "Cram sheet", "Your misses with the right answer, the rule and your own notes"], ["#reset", "Start over", "Restart the course, clear practice or flashcards, or erase everything"]];
+    const links = [...(window.AUDIO ? [["#listen", "Listen", "Audio episodes, one per chapter, each ending in a spoken quiz"]] : []), ["#plan", "Study plan", "Your exam date and week-by-week pace"], ["#blueprint", "Blueprint", "All 30 task statements and your score on each"], ["#principles", "Principles", "The design rules behind the right answers"], ["#glossary", "Glossary", "Every term, linked to its lesson"], ["#today", "Exam vs. today", "Where the exam's answers differ from current products, and exam mode"], ["#exam-day", "Exam-day playbook", "What changed, pacing, technique and logistics"], ["#cram", "Cram sheet", "Your misses with the right answer, the rule and your own notes"], ["#reset", "Start over", "Restart the course, clear practice or flashcards, or erase everything"]];
     app.innerHTML = `${pageHead("More", "Reference and planning", "")}<div class="read more-list">${links.map(([h, t, d]) => `<a class="mock-card" href="${h}"><div><h2>${t}</h2><p>${d}</p></div><span aria-hidden="true">→</span></a>`).join("")}</div>`;
   }
   function viewToday() {
@@ -1181,7 +1181,7 @@ ${deck.flipped ? `<div class="row-btns flash-btns"><button class="btn ghost" typ
     const d = h.match(/^drill-([1-6]|misses|shaky|today)$/);
     if (d) return { drill: /^\d$/.test(d[1]) ? Number(d[1]) : d[1], page: "practice" };
     if (h === "more" || h === "reset") return { page: h };
-    if (["blueprint", "today", "glossary", "principles", "plan", "exam-day", "practice", "mock", "mock-result", "readiness", "cards", "cram", "listen"].includes(h)) return { page: h };
+    if (["blueprint", "today", "glossary", "principles", "plan", "exam-day", "practice", "mock", "mock-result", "readiness", "cards", "cram"].includes(h) || (h === "listen" && window.AUDIO)) return { page: h };
     return { page: "path" };
   }
   function render() {
@@ -1214,6 +1214,7 @@ ${deck.flipped ? `<div class="row-btns flash-btns"><button class="btn ghost" typ
     else if (r.page === "cards") viewCards();
     else viewPath();
   }
+  if (!window.AUDIO) document.querySelectorAll('[href="#listen"]').forEach(a => a.remove());
   window.addEventListener("hashchange", () => { if (!location.hash.startsWith("#drill-")) drill = null; render(); window.scrollTo(0, 0); });
   render();
   if (window.claude && window.claude.use) initSync(); else window.addEventListener("load", initSync, { once: true });

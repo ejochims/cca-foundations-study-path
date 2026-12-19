@@ -1,5 +1,6 @@
 # Checks the course content, then publishes app/ to GitHub Pages.
 # Turn it on once: Settings → Pages → Build and deployment → Source: GitHub Actions.
+# The publish job is skipped while the repository is private, so a private copy shows no failed runs.
 name: Check and publish
 
 on:
@@ -23,7 +24,7 @@ jobs:
         run: node scripts/checks/content-check.mjs
 
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && !github.event.repository.private
     needs: check
     permissions:
       contents: read

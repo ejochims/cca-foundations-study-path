@@ -31,7 +31,7 @@ Every one of the exam's 30 task statements has at least six questions, and each 
 
 - [A tour of the app](#a-tour-of-the-app)
 - [Where your progress is saved](#where-your-progress-is-saved)
-- [How I built it](#how-i-built-it)
+- [Why I built it](#why-i-built-it)
 - [How the questions were checked](#how-the-questions-were-checked)
 - [Run your own copy](#run-your-own-copy)
 - [Found a mistake?](#found-a-mistake)
@@ -89,12 +89,6 @@ A mock is built like the real exam: 60 questions in 120 minutes, 4 of the 6 scen
 - **Exam vs. today** lists where the exam's terms differ from current products, with a link to the official docs for each.
 - **Exam day** is a playbook: pacing, how to eliminate options, multiple-response technique and what to confirm about check-in.
 
-### 8. Listen
-
-<img src="docs/images/listen.png" alt="The Listen page with one episode per chapter" width="820">
-
-Every chapter has an audio episode: a conversation between two hosts that teaches the chapter and ends with a spoken quiz, with a pause to answer out loud. Your device's built-in voices read them, and a transcript follows along. Episodes run 9 to 16 minutes, 23 in all.
-
 ## Where your progress is saved
 
 Your answers, notes, flashcard schedule and plan are saved in your browser's local storage. Your progress isn't sent anywhere, and there's no account.
@@ -103,15 +97,17 @@ Your answers, notes, flashcard schedule and plan are saved in your browser's loc
 - Clearing your browser's site data erases it, so download a backup first.
 - **Start over** lets you reset all progress or one part of it, such as only mocks or only flashcards.
 
-## How I built it
+## Why I built it
 
-I wanted to pass the Claude Certified Architect – Foundations exam, and I'm not a developer by training. So I used Claude to build the course I needed, starting from what a model call actually is.
+The usual way to prepare for a certification is to read the documentation, buy a course and maybe a deck of flashcards. I tried something different: I had Claude build me a course, and an app to learn it with.
 
-I gave Claude the exam guide and Anthropic's documentation and set two rules: teach from first principles, explaining how things work before the exam's patterns, and make it complete enough that I wouldn't need another course. Claude wrote the lessons and questions, and I studied them. Where I got questions wrong, we went back and made the lesson clearer. Over about seven weeks that grew into this app: the lessons, the labs, the practice engine, the mock exams and the audio episodes.
+I gave Claude the exam guide and Anthropic's public documentation and set two rules. Teach me from first principles, so I understand how things work before I learn the exam's patterns. And make it complete enough that I don't need anything else. Claude wrote the lessons, labs and questions and built the app around them, and I studied with it. When I got something wrong, we went back and made the lesson clearer. About seven weeks later, I passed.
+
+That's the new way of working I wanted to try. This is personal software: built for one person and one problem, in a few weeks, by talking it through. I didn't have to find the right course. I had one made for the way I learn.
 
 The part that mattered most was checking whether a good score meant anything. Early on, my practice score looked great, and it turned out the questions could be answered without reading them. So I had Claude test the course the way a skeptic would, fix what it found, and test again. [How the questions were checked](#how-the-questions-were-checked) has the details.
 
-I'm sharing it so anyone studying for the same exam can use it. You can find me on GitHub as [@ejochims](https://github.com/ejochims).
+I'm sharing it so anyone studying for the same exam can use it, and as one example of what this way of working looks like. You can find me on GitHub as [@ejochims](https://github.com/ejochims).
 
 ## How the questions were checked
 
@@ -145,8 +141,8 @@ If an answer looks wrong or a fact is out of date, [open an issue](https://githu
 ## What's in this repo
 
 ```
-app/                   the site: index.html, the engine (app.js), widgets and audio player
-app/content/           lessons, question bank, Readiness Check, principles, episodes
+app/                   the site: index.html, the engine (app.js) and widgets
+app/content/           lessons, question bank, Readiness Check, principles
 docs/                  developer guide, quality checks, screenshots
 scripts/checks/        content checks and an end-to-end browser test
 .github/workflows/     checks content, then publishes app/ to GitHub Pages

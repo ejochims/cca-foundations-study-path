@@ -1,7 +1,9 @@
 // Audio lessons: one two-host episode per chapter, played by a bottom player that stays put while you move
-// between steps and pages. Three ways to hear it: Claude's own voices (where the page may speak), the
-// device's built-in voices, or a recorded file that keeps playing with the screen off.
+// between steps and pages. Two ways to hear it: Claude's own voices (where the page may speak) or a
+// recorded file that keeps playing with the screen off.
 (function () {
+  // Off unless recordings are configured (see config.js). The device's built-in voices aren't offered.
+  if (window.CCA_AUDIO_BASE === null || window.CCA_AUDIO_BASE === "") return;
   const EP = window.EPISODES || {};
   const MODS = window.MODULES || [];
   const HOSTS = { R: "Riley", J: "Jordan" };
@@ -68,7 +70,6 @@
   function sources(id) {
     const s = [];
     if (ttsState === "ready") s.push(["claude", "Claude voices"]);
-    if (hasDevice && ttsState !== "off") s.push(["device", "Device voices"]);
     if (EP[id] && EP[id].rec && recSrc(EP[id])) s.push(["recorded", "Recording (plays with screen off)"]);
     return s;
   }

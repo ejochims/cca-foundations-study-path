@@ -29,7 +29,7 @@ The GitHub Actions workflow runs the content check on every push and pull reques
 
 ## Settings (`app/config.js`)
 
-`window.CCA_AUDIO_BASE` says where the episode recordings live. `null` hides the Recording voice option, and episodes are read by the device's own voices. Set it to a folder or a release download URL, ending in `/`, to turn recordings on. Inside a Claude artifact, leave the variable unset and keep the files in `audio/`.
+`window.CCA_AUDIO_BASE` turns the optional audio episodes on or off. It's `null` here, so there's no Listen page, Listen button or player. Set it to a folder or a release download URL that holds the recordings, ending in `/`, to turn the episodes on. The device's built-in voices aren't offered.
 
 ## Files
 
@@ -38,7 +38,7 @@ The GitHub Actions workflow runs the content check on every push and pull reques
 | `index.html` | Document, design tokens and all CSS, plus a static cover shown until `app.js` renders. |
 | `app.js` | Engine: state and sync, readiness math, router, and views (path, lessons, practice, drills, mock exam, flashcards, blueprint). |
 | `widgets.js`, `widgets2.js` | Interactive widgets (`WIDGETS`) and inline embeds (`EMBEDS`). `sorter` is the generic, config-driven one. |
-| `audio.js`, `content/episodes.js` | The Listen page and player, and the 23 episode transcripts with quiz pauses. |
+| `audio.js`, `content/episodes.js` | The optional Listen page and player (off unless recordings are configured), and the 23 episode transcripts with quiz pauses. |
 | `config.js` | Settings for running outside a Claude artifact (see above). |
 | `favicon.svg` | The site icon. |
 | `content/curriculum.js` | Blueprint domains and weights, 30 task statements, 6 scenarios, the module map, and the 9 distractor traps. |
