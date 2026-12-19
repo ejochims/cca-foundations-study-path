@@ -25,7 +25,7 @@ npm install && npx playwright install chromium
 node scripts/checks/browser-suite.mjs   # visits every lesson step, drill, mock and page at desktop and phone sizes
 ```
 
-The GitHub Actions workflow runs the content check on every push and pull request, and publishes `app/` to Pages from `main`.
+The GitHub Actions workflow runs the content check on every push and pull request, and publishes `app/` to Pages from `main`. The browser suite isn't part of CI, so run it yourself before a larger change.
 
 ## Settings (`app/config.js`)
 

@@ -34,6 +34,7 @@ Every one of the exam's 30 task statements has at least six questions, and each 
 - [How I built it](#how-i-built-it)
 - [How the questions were checked](#how-the-questions-were-checked)
 - [Run your own copy](#run-your-own-copy)
+- [Found a mistake?](#found-a-mistake)
 - [What's in this repo](#whats-in-this-repo)
 - [License](#license)
 
@@ -83,6 +84,7 @@ A mock is built like the real exam: 60 questions in 120 minutes, 4 of the 6 scen
 - **Flashcards** come back on a spaced schedule, so the ones you miss show up sooner.
 - **Principles** gathers the 74 design beliefs behind the right answers, such as "prompts guide, code guarantees". Each one has the rule, why it holds, the wrong answer it beats and the trap it avoids.
 - **Plan** spreads the remaining lessons across the days before your exam date and tells you whether you're on pace.
+- **Glossary** defines the exam's terms in plain language.
 - **Blueprint** shows your accuracy on each of the 30 task statements, so gaps are easy to see.
 - **Exam vs. today** lists where the exam's terms differ from current products, with a link to the official docs for each.
 - **Exam day** is a playbook: pacing, how to eliminate options, multiple-response technique and what to confirm about check-in.
@@ -109,7 +111,7 @@ I gave Claude the exam guide and Anthropic's documentation and set two rules: te
 
 The part that mattered most was checking whether a good score meant anything. Early on, my practice score looked great, and it turned out the questions could be answered without reading them. So I had Claude test the course the way a skeptic would, fix what it found, and test again. [How the questions were checked](#how-the-questions-were-checked) has the details.
 
-I passed on December 18, 2026. I'm sharing it so anyone studying for the same exam can use it.
+I'm sharing it so anyone studying for the same exam can use it. You can find me on GitHub as [@ejochims](https://github.com/ejochims).
 
 ## How the questions were checked
 
@@ -130,9 +132,15 @@ cd cca-foundations-study-path
 npx serve app        # or: python3 -m http.server --directory app
 ```
 
+Before you open a pull request, run `npm run check`. It checks the course's structure, coverage and answer cues, and the workflow runs it on every pull request too. A browser test of every page is in `npm run test:browser`; it needs Playwright and doesn't run in CI.
+
 To host your own copy, fork this repo and go to **Settings → Pages → Source: GitHub Actions**. The included workflow checks the course content and publishes `app/` on every push to `main`.
 
 The [developer guide](docs/developer-guide.md) explains the files, the question format, how mocks are assembled and how to add a module.
+
+## Found a mistake?
+
+If an answer looks wrong or a fact is out of date, [open an issue](https://github.com/ejochims/cca-foundations-study-path/issues) with the question's text or its `id` from the content files, and what you think is right, with a link to the docs if you have one.
 
 ## What's in this repo
 

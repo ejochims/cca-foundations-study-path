@@ -885,7 +885,7 @@ ${mocks.length ? `<div class="trend-wrap"><table class="trend-table"><caption>Mo
   <div>
     <div class="eyebrow">Confidence check</div>
     <h2>${shakyQs().length ? `${shakyQs().length} lucky guess${shakyQs().length === 1 ? "" : "es"} to confirm` : "No lucky guesses waiting"}</h2>
-    <p>Tap “Not sure?” on a question before you answer when you're guessing (in a mock, flag it). Right answers you weren't sure of come back here. ${sureWrong() ? `You've also been wrong ${sureWrong()} time${sureWrong() === 1 ? "" : "s"} without marking doubt: those are the ones to study hardest, and they're in your misses.` : ""}</p>
+    <p>Tap “Not sure?” on a question before you answer when you're guessing (in a mock, flag it). Right answers you weren't sure of come back here. ${sureWrong() ? `You've also been wrong ${sureWrong()} time${sureWrong() === 1 ? "" : "s"} without marking doubt: those are the ones to study hardest.` : ""}</p>
   </div>
   <a class="btn ghost" href="#drill-shaky">Confirm →</a>
 </section>
