@@ -3,7 +3,7 @@
 # CCA Foundations Study Path
 
 **A free, unofficial study app for the Claude Certified Architect – Foundations exam.**<br>
-I built it with Claude, studied with it, and passed the exam on December 18, 2026.
+I built it for my own prep and passed the exam on December 18, 2026.
 
 ### [Open the app →](https://ejochims.github.io/cca-foundations-study-path/)
 
@@ -99,20 +99,16 @@ Your answers, notes, flashcard schedule and plan are saved in your browser's loc
 
 ## Why I built it
 
-The usual way to prepare for a certification is to read the documentation, buy a course and maybe a deck of flashcards. I tried something different: I had Claude build me a course, and an app to learn it with.
+I wanted a course that explained how things work before teaching the exam's patterns, and that covered enough that I wouldn't need anything else. So I built one with AI tools, working from the exam guide and Anthropic's public documentation: the lessons, labs, questions and the app around them. I studied with it, and when I got something wrong I rewrote the lesson to be clearer. About seven weeks later, I passed.
 
-I gave Claude the exam guide and Anthropic's public documentation and set two rules. Teach me from first principles, so I understand how things work before I learn the exam's patterns. And make it complete enough that I don't need anything else. Claude wrote the lessons, labs and questions and built the app around them, and I studied with it. When I got something wrong, we went back and made the lesson clearer. About seven weeks later, I passed.
+The hard part was knowing whether a good score meant anything. Early on, my practice score looked great, and it turned out the questions could be answered without reading them. So I tested the course for that kind of flaw, fixed what I found and tested again. [How the questions were checked](#how-the-questions-were-checked) has the details.
 
-That's the new way of working I wanted to try. This is personal software: built for one person and one problem, in a few weeks, by talking it through. I didn't have to find the right course. I had one made for the way I learn.
-
-The part that mattered most was checking whether a good score meant anything. Early on, my practice score looked great, and it turned out the questions could be answered without reading them. So I had Claude test the course the way a skeptic would, fix what it found, and test again. [How the questions were checked](#how-the-questions-were-checked) has the details.
-
-I'm sharing it so anyone studying for the same exam can use it, and as one example of what this way of working looks like. You can find me on GitHub as [@ejochims](https://github.com/ejochims).
+I'm sharing it so anyone studying for the same exam can use it. You can find me on GitHub as [@ejochims](https://github.com/ejochims).
 
 ## How the questions were checked
 
 - **Answer cues removed.** In the first version the right answer was the longest option 82% of the time. Now it's 28%, close to the 25% you'd expect by chance.
-- **Checked by fresh solvers.** Claude sessions that hadn't written the questions answered every one. They agreed with the answer key, and any question with a second defensible answer was reworded.
+- **Checked by fresh solvers.** Separate AI sessions that hadn't written the questions answered every one. They agreed with the answer key, and any question with a second defensible answer was reworded.
 - **Facts checked against the docs.** 991 technical claims were checked against Anthropic's documentation, and every wrong or outdated one was fixed.
 - **First attempts only.** Retrying a question doesn't raise your readiness score.
 
